@@ -3,6 +3,7 @@ import {fetchData} from '../utils/fetchData';
 
 const MEDIA_API = import.meta.env.VITE_MEDIA_API;
 const AUTH_API = import.meta.env.VITE_AUTH_API;
+const UPLOAD_API = import.meta.env.VITE_UPLOAD_SERVER;
 
 /**
  * Custom hook for all media endpoint API functionalities
@@ -95,4 +96,27 @@ const useAuthentication = () => {
   return postLogin;
 };
 
-export {useMedia, useUser, useAuthentication};
+const useFile = () => {
+  const postFile = async (file, token) => {
+    // TODO: create FormData object
+    const formData = new FormData();
+    // TODO: add file to FormData
+    formData.append('file', file);
+    // TODO: upload the file to file server and get the file data, use upload api endpoint
+    // - add authorization header with token, content-type is set automatically when using FormData
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+      body: formData,
+    };
+
+    // TODO: return the file data.
+    const fileData = await fetchData(`${UPLOAD_API}/upload`, fetchOptions);
+    return {fileData};
+  };
+  return postFile;
+};
+
+export {useMedia, useUser, useAuthentication, useFile};
