@@ -14,6 +14,7 @@ const Layout = () => {
       <header>
         <h1>My super media app</h1>
         <nav>
+          <div>Hei {user?.username ?? 'vierailija'}!</div>
           <ul>
             <li>
               <Link to="/">Home</Link>
