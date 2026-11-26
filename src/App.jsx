@@ -7,6 +7,7 @@ import Upload from './views/Upload';
 import Single from './views/Single';
 import Demo from './views/Demo';
 import Login from './views/Login';
+import Modify from './views/Modify';
 import {UserProvider} from './contexts/UserContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -31,6 +32,7 @@ const App = () => {
             <Route path="/single" element={<Single />} />
             <Route path="/login" element={<Login />} />
             <Route path="/demo" element={<Demo />} />
+            <Route path="/modify" element={<Modify />} />
           </Route>
         </Routes>
       </UserProvider>

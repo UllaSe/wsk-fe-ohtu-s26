@@ -1,6 +1,7 @@
 import {useLocation, useNavigate} from 'react-router';
 import {useUser} from '../hooks/apiHooks';
 import {useState} from 'react';
+import Likes from '../components/Likes';
 
 const Single = () => {
   //const {state} = useLocation();
@@ -24,6 +25,8 @@ const Single = () => {
   return (
     <>
       <h2>Single media file</h2>
+
+      <Likes media_id={item.media_id} />
       <h3>{item.title}</h3>
       {/* TODO: add all media file details and video/image player here */}
       {item.media_type.startsWith('image') ? (
