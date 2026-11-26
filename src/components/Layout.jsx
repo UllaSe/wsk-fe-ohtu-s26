@@ -1,4 +1,4 @@
-import {Link, Outlet} from 'react-router';
+import {NavLink, Outlet} from 'react-router';
 import {useUserContext} from '../hooks/conxtextHooks';
 import {useEffect} from 'react';
 
@@ -9,31 +9,53 @@ const Layout = () => {
     handleAutoLogin();
   }, []);
 
+  const navLinkStyle = ({isActive}) =>
+    `rounded-lg px-4 py-2 text-white transition-colors ${
+      isActive ? 'bg-indigo-500' : 'hover:bg-gray-700'
+    }`;
+
   return (
     <>
       <header>
         <h1>My super media app</h1>
-        <nav>
+        <nav className="bg-slate-900 p-4">
           <div>Hei {user?.username ?? 'vierailija'}!</div>
-          <ul>
+          <ul className="flex flex-col gap-2 sm:flex-row justify-end *:p-1">
             <li>
-              <Link to="/">Home</Link>
+              <NavLink
+                className={({isActive}) =>
+                  isActive
+                    ? 'rounded-lg bg-indigo-500 px-4 py-2 text-white transition-colors'
+                    : 'rounded-lg px-4 py-2 text-white hover:bg-gray-700'
+                }
+                to="/"
+              >
+                Home
+              </NavLink>
             </li>
             <li>
-              <Link to="/demo">Demo</Link>
+              <NavLink className={navLinkStyle} to="/demo">
+                Demo
+              </NavLink>
             </li>
             {user ? (
               <>
                 <li>
-                  <Link to="/profile">Profile</Link>
+                  <NavLink className={navLinkStyle} to="/profile">
+                    Profile
+                  </NavLink>
                 </li>
                 <li>
-                  <Link to="/upload">Upload</Link>
+                  <NavLink className={navLinkStyle} to="/upload">
+                    Upload
+                  </NavLink>
                 </li>
               </>
             ) : (
               <li>
-                <Link to="/login">Login</Link>
+                <NavLink className={navLinkStyle} to="/login">
+                  Login
+                </NavLink>
               </li>
             )}
           </ul>
